@@ -1,0 +1,32 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual Environment
+venv/
+env/
+.venv/
+
+# Secret files
+.env
+.env.*
+
+# Django database
+db.sqlite3
+
+# Uploaded media (backup separately)
+media/
+
+# IDE files
+.vscode/
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Test and cache files
+.pytest_cache/
+.coverage
+htmlcov/

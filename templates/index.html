@@ -1,0 +1,331 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmer Rice House | বিশুদ্ধ চাল</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7faf5;
+            color: #243323;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #176b38;
+            color: white;
+            padding: 25px 15px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 30px;
+        }
+
+        nav {
+            background: white;
+            padding: 16px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            box-shadow: 0 2px 8px #ddd;
+        }
+
+        nav a {
+            color: #176b38;
+            text-decoration: none;
+            margin: 0 12px;
+            font-weight: bold;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 85px 20px;
+            background: linear-gradient(135deg, #e4f5e6, #c8e8ce);
+        }
+
+        .hero h2 {
+            font-size: 36px;
+            color: #176b38;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 25px;
+        }
+
+        .main-button {
+            display: inline-block;
+            background: #176b38;
+            color: white;
+            padding: 13px 25px;
+            text-decoration: none;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        .products {
+            padding: 55px 20px;
+            text-align: center;
+        }
+
+        .products h2 {
+            font-size: 30px;
+            margin-bottom: 25px;
+            color: #176b38;
+        }
+
+        .product-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .product {
+            background: white;
+            width: 300px;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px #ddd;
+        }
+
+        .product img {
+            width: 100%;
+            height: 220px;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        .product h3 {
+            margin: 15px 0 8px;
+            font-size: 23px;
+        }
+
+        .price {
+            color: #176b38;
+            font-weight: bold;
+            margin: 10px 0 15px;
+            font-size: 19px;
+        }
+
+        button {
+            background: #176b38;
+            color: white;
+            padding: 12px 22px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover,
+        .main-button:hover {
+            background: #0d4d27;
+        }
+
+        .order-section {
+            background: #eaf4e9;
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        .order-section h2 {
+            color: #176b38;
+            margin-bottom: 20px;
+        }
+
+        .order-form {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px #ddd;
+            text-align: left;
+        }
+
+        .order-form label {
+            display: block;
+            margin: 12px 0 5px;
+            font-weight: bold;
+        }
+
+        .order-form input,
+        .order-form select,
+        .order-form textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        .order-form button {
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        footer {
+            background: #176b38;
+            color: white;
+            text-align: center;
+            padding: 28px 15px;
+        }
+
+        @media (max-width: 600px) {
+            .hero h2 {
+                font-size: 27px;
+            }
+
+            nav a {
+                margin: 0 6px;
+                font-size: 14px;
+            }
+
+            .product {
+                width: 100%;
+                max-width: 350px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Farmer Rice House</h1>
+        <p>বিশুদ্ধ চাল, বিশ্বস্ততার সাথে</p>
+    </header>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#products">Products</a>
+        <a href="#order">Order</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <section class="hero">
+        <h2>স্বাগতম Farmer Rice House-এ</h2>
+        <p>আপনার পরিবারের জন্য মানসম্মত চাল</p>
+        <a href="#products" class="main-button">
+            আমাদের পণ্য দেখুন
+        </a>
+    </section>
+
+    <section class="products" id="products">
+        <h2>আমাদের পণ্য</h2>
+
+        <div class="product-container">
+
+            {% for product in products %}
+            <div class="product">
+
+                {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                {% endif %}
+
+                <h3>{{ product.name }}</h3>
+                <p>{{ product.weight }}</p>
+
+                <p class="price">
+                    দাম: ৳{{ product.price }}
+                </p>
+
+                <p>{{ product.description }}</p>
+
+                <button type="button" onclick="selectProduct('{{ product.weight }}')">
+                    অর্ডার করুন
+                </button>
+
+            </div>
+
+            {% empty %}
+            <p>বর্তমানে কোনো পণ্য পাওয়া যাচ্ছে না।</p>
+            {% endfor %}
+
+        </div>
+    </section>
+
+    <section class="order-section" id="order">
+        <h2>অর্ডার ফর্ম</h2>
+
+        <form class="order-form" onsubmit="submitOrder(event)">
+
+            <label>আপনার নাম</label>
+            <input type="text" id="customerName" placeholder="আপনার নাম লিখুন" required>
+
+            <label>মোবাইল নম্বর</label>
+            <input type="tel" id="customerPhone" placeholder="মোবাইল নম্বর লিখুন" required>
+
+            <label>চালের প্যাকেজ</label>
+            <select id="productName" required>
+                <option value="">প্যাকেজ নির্বাচন করুন</option>
+
+                {% for product in products %}
+                <option value="{{ product.weight }}">
+                    {{ product.name }} - {{ product.weight }}
+                </option>
+                {% endfor %}
+
+            </select>
+
+            <label>পরিমাণ</label>
+            <input type="number" id="quantity" min="1" value="1" required>
+
+            <label>ডেলিভারি ঠিকানা</label>
+            <textarea id="customerAddress" rows="3" placeholder="আপনার সম্পূর্ণ ঠিকানা লিখুন" required></textarea>
+
+            <label>পেমেন্ট পদ্ধতি</label>
+            <select id="paymentMethod" required>
+                <option value="">পেমেন্ট নির্বাচন করুন</option>
+                <option value="Cash on Delivery">Cash on Delivery</option>
+                <option value="bKash">bKash</option>
+                <option value="Nagad">Nagad</option>
+            </select>
+
+            <button type="submit">অর্ডার জমা দিন</button>
+
+        </form>
+    </section>
+
+    <footer id="contact">
+        <h3>Farmer Rice House</h3>
+        <p>বিশুদ্ধ চাল, বিশ্বস্ততার সাথে</p>
+        <p>ধন্যবাদ আমাদের সাথে থাকার জন্য।</p>
+    </footer>
+
+    <script>
+        function selectProduct(weight) {
+            document.getElementById("productName").value = weight;
+
+            document.getElementById("order").scrollIntoView({
+                behavior: "smooth"
+            });
+        }
+
+        function submitOrder(event) {
+            event.preventDefault();
+
+            alert(
+                "অর্ডার ফর্ম তৈরি হয়েছে। " +
+                "অর্ডার সার্ভারে সংরক্ষণের ব্যবস্থা এখনো যুক্ত হয়নি।"
+            );
+        }
+    </script>
+
+</body>
+
+</html>
